@@ -1,0 +1,20 @@
+diff --git a/schedule/__init__.py b/schedule/__init__.py
+index 8e12eeb..bcc30d9 100644
+--- a/schedule/__init__.py
++++ b/schedule/__init__.py
+@@ -520,11 +520,10 @@ class Job:
+                     "Invalid time format for an hourly job (valid format is (MM)?:SS)"
+                 )
+ 
+-        if self.unit == "minutes":
+-            if not re.match(r"^:[0-5]\d$", time_str):
+-                raise ScheduleValueError(
+-                    "Invalid time format for a minutely job (valid format is :SS)"
+-                )
++        if self.unit == "minutes" and not re.match(r"^:[0-5]\d$", time_str):
++            raise ScheduleValueError(
++                "Invalid time format for a minutely job (valid format is :SS)"
++            )
+         time_values = time_str.split(":")
+         hour: Union[str, int]
+         minute: Union[str, int]

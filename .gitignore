@@ -46,3 +46,14 @@ docs/_build
 # For Idea (e.g. PyCharm) users
 .idea
 *.iml
+
+# Vietinė darbo aplinka
+.venv/
+.vscode/
+
+# Įrankių laikini failai ir aprėpties ataskaitos
+.pytest_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+.coverage.*

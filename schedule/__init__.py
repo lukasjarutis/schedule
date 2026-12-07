@@ -467,6 +467,22 @@ class Job:
         self.tags.update(tags)
         return self
 
+    def _set_at_timezone(self, tz):
+        """Set the timezone when explicitly provided."""
+        if tz is None:
+            return
+
+        import pytz
+
+        if isinstance(tz, str):
+            self.at_time_zone = pytz.timezone(tz)
+        elif isinstance(tz, pytz.BaseTzInfo):
+            self.at_time_zone = tz
+        else:
+            raise ScheduleValueError(
+                "Timezone must be string or pytz.timezone object"
+            )
+
     def at(self, time_str: str, tz: Optional[str] = None):
         """
         Specify a particular time that the job should be run at.
@@ -494,17 +510,7 @@ class Job:
                 "Invalid unit (valid units are `days`, `hours`, and `minutes`)"
             )
 
-        if tz is not None:
-            import pytz
-
-            if isinstance(tz, str):
-                self.at_time_zone = pytz.timezone(tz)  # type: ignore
-            elif isinstance(tz, pytz.BaseTzInfo):
-                self.at_time_zone = tz
-            else:
-                raise ScheduleValueError(
-                    "Timezone must be string or pytz.timezone object"
-                )
+        self._set_at_timezone(tz)
 
         if not isinstance(time_str, str):
             raise TypeError("at() should be passed a string")

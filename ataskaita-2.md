@@ -67,3 +67,30 @@ Po pertvarkymo visi 18 mūsų testavimo atvejų praėjo.
 Pagrindiniai metodai supaprastėjo, tačiau įskaičiavus naują
 pagalbinį metodą bendra CC suma nepasikeitė.
 Pašalintas dubliavimas palengvina tolesnę priežiūrą.
+
+## 3. Job.at() laiko juostos apdorojimo išskyrimas
+
+Problema: laiko juostos apdorojimas buvo įdėtas į didelį
+Job.at() metodą kartu su laiko formato tikrinimu.
+
+Logika išskirta į Job._set_at_timezone().
+Taikytas separation of concerns principas.
+
+Išsaugota tikrinimų tvarka, palaikomi laiko juostos tipai
+ir ankstesnės laiko juostos išlaikymas nepateikus tz.
+Išsaugotas ir anksčiau užfiksuotas dalinis būsenos
+pasikeitimas po netinkamos laiko įvesties.
+
+Prieš pertvarkymą praėjo 6 laiko juostos testavimo atvejai.
+Po pertvarkymo visi 24 mūsų testavimo atvejai praėjo.
+
+| Rodiklis | Prieš | Po |
+|---|---:|---:|
+| Job.at() CC | 25 | 22 |
+| Job.at() kognityvinis sudėtingumas | 28 | 23 |
+| Job._set_at_timezone() CC | — | 4 |
+| Bendra šių metodų CC suma | 25 | 26 |
+
+Bendra CC suma padidėjo dėl naujo metodo pradinės reikšmės.
+Pagrindinis metodas tapo paprastesnis, o laiko juostos
+apdorojimas atskirtas į aiškios paskirties metodą.

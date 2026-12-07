@@ -46,3 +46,24 @@ išlaikant tą pačią atranką ir sąrašo kopijavimą.
 Po pakeitimo visi 14 mūsų testų praėjo.
 Pylint R1705 radinys šiame metode išnyko.
 Ciklomatinis sudėtingumas liko 4, nes sąlygos nepasikeitė.
+
+## 2. Užduoties funkcijos pavadinimo nustatymo išskyrimas
+
+Job.__str__() ir Job.__repr__() kartojosi funkcijos pavadinimo
+nustatymo logika. Ji išskirta į Job._job_func_name().
+
+Taikytas DRY principas: bendra logika saugoma vienoje vietoje.
+
+Prieš pertvarkymą praėjo 4 tekstinės išvesties testai.
+Po pertvarkymo visi 18 mūsų testavimo atvejų praėjo.
+
+| Metodas | CC prieš | CC po |
+|---|---:|---:|
+| Job.__str__() | 4 | 3 |
+| Job.__repr__() | 10 | 9 |
+| Job._job_func_name() | — | 2 |
+| Suma | 14 | 14 |
+
+Pagrindiniai metodai supaprastėjo, tačiau įskaičiavus naują
+pagalbinį metodą bendra CC suma nepasikeitė.
+Pašalintas dubliavimas palengvina tolesnę priežiūrą.

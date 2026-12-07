@@ -260,11 +260,14 @@ class Job:
         """
         return self.next_run < other.next_run
 
-    def __str__(self) -> str:
+    def _job_func_name(self):
+        """Return the callable name or its representation."""
         if hasattr(self.job_func, "__name__"):
-            job_func_name = self.job_func.__name__  # type: ignore
-        else:
-            job_func_name = repr(self.job_func)
+            return self.job_func.__name__
+        return repr(self.job_func)
+
+    def __str__(self) -> str:
+        job_func_name = self._job_func_name()
 
         return ("Job(interval={}, unit={}, do={}, args={}, kwargs={})").format(
             self.interval,
@@ -286,10 +289,7 @@ class Job:
             format_time(self.next_run),
         )
 
-        if hasattr(self.job_func, "__name__"):
-            job_func_name = self.job_func.__name__
-        else:
-            job_func_name = repr(self.job_func)
+        job_func_name = self._job_func_name()
 
         if self.job_func is not None:
             args = [repr(x) if is_repr(x) else str(x) for x in self.job_func.args]

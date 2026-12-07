@@ -30,3 +30,19 @@ analizės radinių skaičių. Išskyrus pagalbinius metodus bus
 vertinamas ir jų sudėtingumas, kad logikos perkėlimas nebūtų
 klaidingai laikomas bendro sudėtingumo pašalinimu.
 MI pagerėjimas negarantuojamas.
+
+## 1. Scheduler.get_jobs() pertvarkymas
+
+Problema: Pylint R1705 pažymėjo nereikalingą else po return.
+
+Prieš pakeitimą parašyti 5 testai: tuščiam sąrašui, visų
+užduočių gavimui, filtravimui pagal žymą, nežinomai žymai
+ir grąžinamo sąrašo nepriklausomumui. Visi praėjo.
+
+Pašalintas else ir sumažinta paskutinio return įtrauka.
+Taikytas KISS principas: pašalinta nereikalinga struktūra,
+išlaikant tą pačią atranką ir sąrašo kopijavimą.
+
+Po pakeitimo visi 14 mūsų testų praėjo.
+Pylint R1705 radinys šiame metode išnyko.
+Ciklomatinis sudėtingumas liko 4, nes sąlygos nepasikeitė.

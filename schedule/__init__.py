@@ -129,8 +129,7 @@ class Scheduler:
         """
         if tag is None:
             return self.jobs[:]
-        else:
-            return [job for job in self.jobs if tag in job.tags]
+        return [job for job in self.jobs if tag in job.tags]
 
     def clear(self, tag: Optional[Hashable] = None) -> None:
         """

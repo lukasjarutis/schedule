@@ -94,3 +94,28 @@ Po pertvarkymo visi 24 mūsų testavimo atvejai praėjo.
 Bendra CC suma padidėjo dėl naujo metodo pradinės reikšmės.
 Pagrindinis metodas tapo paprastesnis, o laiko juostos
 apdorojimas atskirtas į aiškios paskirties metodą.
+
+## 4. Laiko teksto analizės išskyrimas
+
+Prieš pertvarkymą pridėta 15 testavimo atvejų,
+apimančių palaikomus formatus, ribines reikšmes,
+savaitės dieną ir netinkamą įvestį.
+
+Laiko teksto tikrinimas ir analizė iškelti iš Job.at()
+į Job._parse_at_time(). Taikytas separation of concerns
+principas. Išsaugota tikrinimų tvarka ir esamas elgesys.
+
+Po pertvarkymo visi 39 mūsų testavimo atvejai praėjo.
+
+| Rodiklis | Prieš išskyrimą | Po |
+|---|---:|---:|
+| Job.at() CC | 22 | 3 |
+| Job._parse_at_time() CC | — | 20 |
+| Šių metodų CC suma | 22 | 23 |
+| Job.at() kognityvinis sudėtingumas | 23 | 2 |
+| Job._parse_at_time() kognityvinis sudėtingumas | — | 21 |
+| Kognityvinių reikšmių suma | 23 | 23 |
+
+Pagrindinis metodas supaprastėjo, tačiau analizės sudėtingumas
+persikėlė į pagalbinį metodą. Bendro sudėtingumo sumažėjimo
+netvirtiname. CC suma padidėjo dėl naujo metodo pradinės reikšmės.

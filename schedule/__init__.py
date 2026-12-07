@@ -483,6 +483,63 @@ class Job:
                 "Timezone must be string or pytz.timezone object"
             )
 
+    def _parse_at_time(self, time_str: str) -> datetime.time:
+        """Validate and parse the time for the configured unit."""
+        if not isinstance(time_str, str):
+            raise TypeError("at() should be passed a string")
+
+        if self.unit == "days" or self.start_day:
+            if not re.match(r"^[0-2]\d:[0-5]\d(:[0-5]\d)?$", time_str):
+                raise ScheduleValueError(
+                    "Invalid time format for a daily job (valid format is HH:MM(:SS)?)"
+                )
+
+        if self.unit == "hours":
+            if not re.match(r"^([0-5]\d)?:[0-5]\d$", time_str):
+                raise ScheduleValueError(
+                    "Invalid time format for an hourly job (valid format is (MM)?:SS)"
+                )
+
+        if self.unit == "minutes" and not re.match(r"^:[0-5]\d$", time_str):
+            raise ScheduleValueError(
+                "Invalid time format for a minutely job (valid format is :SS)"
+            )
+
+        time_values = time_str.split(":")
+        hour: Union[str, int]
+        minute: Union[str, int]
+        second: Union[str, int]
+
+        if len(time_values) == 3:
+            hour, minute, second = time_values
+        elif len(time_values) == 2 and self.unit == "minutes":
+            hour = 0
+            minute = 0
+            _, second = time_values
+        elif len(time_values) == 2 and self.unit == "hours" and len(time_values[0]):
+            hour = 0
+            minute, second = time_values
+        else:
+            hour, minute = time_values
+            second = 0
+
+        if self.unit == "days" or self.start_day:
+            hour = int(hour)
+            if not (0 <= hour <= 23):
+                raise ScheduleValueError(
+                    "Invalid number of hours ({} is not between 0 and 23)"
+                )
+        elif self.unit == "hours":
+            hour = 0
+        elif self.unit == "minutes":
+            hour = 0
+            minute = 0
+
+        hour = int(hour)
+        minute = int(minute)
+        second = int(second)
+        return datetime.time(hour, minute, second)
+
     def at(self, time_str: str, tz: Optional[str] = None):
         """
         Specify a particular time that the job should be run at.
@@ -512,54 +569,7 @@ class Job:
 
         self._set_at_timezone(tz)
 
-        if not isinstance(time_str, str):
-            raise TypeError("at() should be passed a string")
-        if self.unit == "days" or self.start_day:
-            if not re.match(r"^[0-2]\d:[0-5]\d(:[0-5]\d)?$", time_str):
-                raise ScheduleValueError(
-                    "Invalid time format for a daily job (valid format is HH:MM(:SS)?)"
-                )
-        if self.unit == "hours":
-            if not re.match(r"^([0-5]\d)?:[0-5]\d$", time_str):
-                raise ScheduleValueError(
-                    "Invalid time format for an hourly job (valid format is (MM)?:SS)"
-                )
-
-        if self.unit == "minutes" and not re.match(r"^:[0-5]\d$", time_str):
-            raise ScheduleValueError(
-                "Invalid time format for a minutely job (valid format is :SS)"
-            )
-        time_values = time_str.split(":")
-        hour: Union[str, int]
-        minute: Union[str, int]
-        second: Union[str, int]
-        if len(time_values) == 3:
-            hour, minute, second = time_values
-        elif len(time_values) == 2 and self.unit == "minutes":
-            hour = 0
-            minute = 0
-            _, second = time_values
-        elif len(time_values) == 2 and self.unit == "hours" and len(time_values[0]):
-            hour = 0
-            minute, second = time_values
-        else:
-            hour, minute = time_values
-            second = 0
-        if self.unit == "days" or self.start_day:
-            hour = int(hour)
-            if not (0 <= hour <= 23):
-                raise ScheduleValueError(
-                    "Invalid number of hours ({} is not between 0 and 23)"
-                )
-        elif self.unit == "hours":
-            hour = 0
-        elif self.unit == "minutes":
-            hour = 0
-            minute = 0
-        hour = int(hour)
-        minute = int(minute)
-        second = int(second)
-        self.at_time = datetime.time(hour, minute, second)
+        self.at_time = self._parse_at_time(time_str)
         return self
 
     def to(self, latest: int):

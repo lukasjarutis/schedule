@@ -3,6 +3,15 @@
 **Studentas:** Lukas Jarutis
 **Grupė:** PRif-23/1
 
+## Repozitorija ir analizuotos versijos
+
+- [Darbo repozitorija, šaka „namu-darbai“](https://github.com/lukasjarutis/schedule/tree/namu-darbai).
+- [Pradinė antro darbo versija](https://github.com/lukasjarutis/schedule/commit/5944bc7c56f6e48b4599464cf2bddfde1a314fe5).
+- [Galutinė vertinta versija](https://github.com/lukasjarutis/schedule/commit/6e4aa105447106186ed95b44125207af464623fa).
+- [Pakeitimų tarp šių versijų palyginimas](https://github.com/lukasjarutis/schedule/compare/5944bc7c56f6e48b4599464cf2bddfde1a314fe5...6e4aa105447106186ed95b44125207af464623fa).
+
+Galutinė vertinta versija apima pertvarkytą kodą ir galutinį testų rinkinį. Vėlesni ataskaitos papildymai nekeičia šios kodo palyginimo ribos.
+
 ## Pradinė versija
 
 Repozitorijos pradinis komitas:
@@ -11,6 +20,29 @@ Repozitorijos pradinis komitas:
 Ši versija apima pirmame darbe atliktą minutinio laiko
 formato tikrinimo sąlygų sujungimą. Antro darbo rezultatai
 bus lyginami su šia būsena.
+
+## Naudoti įrankiai ir matavimo metodika
+
+Darbas atliktas „Windows“ aplinkoje, naudojant Python 3.12.10.
+
+| Įrankis | Versija | Paskirtis |
+|---|---|---|
+| Radon | 6.0.1 | Ciklomatinis sudėtingumas, MI ir WMC skaičiavimo duomenys |
+| cognitive-complexity | 1.3.0 | Metodų kognityvinis sudėtingumas |
+| Pylint | 4.1.3 | Statinė kodo analizė |
+| Ruff | 0.17.3 | Antras statinės analizės įrankis |
+| pytest | 9.1.1 | Vienetų testų vykdymas |
+| coverage | 7.17.0 | Eilučių ir šakų aprėptis |
+
+Prieš ir po pertvarkymo naudotos tos pačios įrankių versijos ir tie patys atitinkamų matavimų nustatymai. Analizuotas bibliotekos aplankas `schedule`; mūsų testai ir pagalbiniai skriptai į bibliotekos metrikas neįtraukti.
+
+„Ruff“ naudotas su taisyklių rinkiniu `E,F,B,SIM,C4,PLR`, „Pylint“ — su numatytosiomis taisyklėmis ir `--persistent=n`.
+
+MI skaičiuotas numatytuoju „Radon“ režimu, kelių eilučių tekstus įskaičiuojant kaip komentarus. WMC apibrėžtas kaip tiesiogiai klasėje aprašytų metodų ciklomatinių sudėtingumų suma.
+
+„cognitive-complexity“ nėra tikslus originalaus „SonarSource“ algoritmo atitikmuo. Kognityvinės reikšmės interpretuojamos pagal pasirinktos bibliotekos taisykles.
+
+Testų sėkmė ir aukšta aprėptis patvirtina tik tikrintus atvejus. Jos neįrodo visų galimų įvesčių teisingumo ar visos bibliotekos elgesio tapatumo.
 
 ## Pradiniai rodikliai
 

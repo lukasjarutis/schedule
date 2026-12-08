@@ -48,3 +48,13 @@ def test_display_without_function(formatter, expected):
     job = schedule.Job(interval=1).hours
 
     assert formatter(job) == expected
+
+def test_repr_with_specific_time():
+    scheduler = schedule.Scheduler()
+    job = scheduler.every().day.at("10:30").do(example_task)
+    job.next_run = datetime.datetime(2030, 1, 1, 10, 30)
+
+    assert repr(job) == (
+        "Every 1 day at 10:30:00 do example_task() "
+        "(last run: [never], next run: 2030-01-01 10:30:00)"
+    )
